@@ -30,7 +30,90 @@
         <button id="dispatch-open">DISPATCH MISSION</button>
 
        </div>
- </header> 
+ </header>          
+  <main class="page">
+    <section class="kpi-grid">
+        <article class="kpi-card">
+            <span>ROVERS ONLINE</span>
+            <h2 id="online-count">0/0</h2>
+            <p>Active Rover Units</p>  
+        </article>
+<article class="kpi-card">
+    <span>AVERAGE BATTERY</span>
+    <h2 id="average-battery">00%</h2>
+    <p>Fleet Battery Level</p>
+</article>
+<article class="kpi-card">
+    <span>OPEN ALERTS</span>
+    <h2 id="alert-count">0</h2>
+    <p>Requires Attention</p>
+</article>
+<article class="kpi-card">
+    <span>DISTANCE COVERED TODAY</span>
+    <h2 id="distance">0km</h2>
+    <p>Total Simulated Distance</p>
+</article>
+    </section>
+    <section id="dashboard" class="section-heading">
+        <div>
+            <h2>Fleet Overview</h2>
+            <p>Monitor All Campus Rover Activities </p>
+        </div>
+        <span class="live-tag">● LIVE MONITORING</span>
+    </section>
+    <section class="panel" id="fleet">
+        <div class="panel-title">
+            <div>
+            <h2>Fleet Management</h2>
+            <p>Campus rover information</p>
+            </div>
+            <input type="search" id="rover-search" placeholder="Search rover...">
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rover ID</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                        <th>Battery</th>
+                        <th>Temparature</th>
+                    </tr>
+                </thead>
+                <tbody id="fleet-body">
+            </table>
+        </div>
+    </section>
+    <section class="dashboard-grid">
+        <article class="panel">
+            <div class="panel-title">
+                <div>
+                    <h2>3D Digital Twin</h2>
+                    <p>Rover Visualization</p>
+                </div>
+                <span class="live-tag">LIVE MODEL</span>
+            </div>
+            <img class="rover-image" src="rover-model.jpeg" alt=""/>
+        </article>
+        <article class="panel">
+            <div class="panel-title">
+                <div>
+                    <h2>Rover Telemetry</h2>
+                    <p>Live Sensor Reading</p>
+                </div>
+                <span class="live-tag">LIVE </span>
+            </div>
+            <video width="100%" controls autoplay loop>
+                <source src="rover-vid.mp4"
+            </video>
+        </article>
+    </section>
+  </main>
+
+  <footer>
+       &copy; 2026   NETRA    All Rights Reserved
+
+  </footer>
  <script src="script.js"></script> 
 </body>
 </html>
