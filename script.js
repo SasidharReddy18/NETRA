@@ -18,17 +18,17 @@ setInterval(updateClock,1000);
 //===============
 
 const rovers = [
-    {id:"R-01", zone:"Library", status:"Offline", battery:92, temperature:45, distance:1},
+    {id:"R-01", zone:"Library", status:"Online", battery:92, temperature:45, distance:1},
     {id:"R-02", zone:"Admin Block", status:"Online", battery:97, temperature:18, distance:1.5},
     {id:"R-03", zone:"R&D Block", status:"Online", battery:85, temperature:7,  distance:2},
     {id:"R-04", zone:"Hostel Gate", status:"Online", battery:81, temperature:17, distance:1.8},
-    {id:"R-05", zone:"Food Court", status:"Online", battery:15, temperature:21, distance:1.6},
+    {id:"R-05", zone:"Food Court", status:"Online", battery:45, temperature:21, distance:1.6},
     {id:"R-06", zone:"Sports Arena", status:"Online", battery:94, temperature:1, distance:2.1}
 ];function updateDashboard()
 {
 //=====================
 // Change Online Count
-//========================
+//=====================
 const online = rovers.filter(rover => rover.status == "Online").length;
 const onlinecount = document.getElementById("online-count");
 onlinecount.textContent = online + "/" + rovers.length;
@@ -103,4 +103,19 @@ document.getElementById("rover-search").addEventListener(
     renderFleet(filteredRovers);
 }
 );
-    
+//============================
+// Simulated Rover Telemetry
+//============================    
+function simulateRoverData(){
+    rovers.forEach(rover => {
+        if(rover.status !== "Online") return;
+        rover.battery = Math.max(0, rover.battery - Math.random() * 0.1);
+        if(rover.battery == 0)
+            rover.status = "Offline";
+        rover.temperature += (Math.random() - 0.5) * 0.8;
+        rover.temperature = Math.max(25, Math.min(55, rover.temperature));
+    });
+     updateDashboard();
+        renderFleet(rovers);
+}
+setInterval(simulateRoverData, 2000);
